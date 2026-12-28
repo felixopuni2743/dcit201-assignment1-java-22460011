@@ -5,9 +5,14 @@
 public class WalletTest {
     public static void main(String[] args) {
         MoMoWallet wallet = new MoMoWallet("Felix Opuni Boadu", "0241234567", "1234");
+        MoMoWallet wallet2 = new MoMoWallet("Ama Mensah", "0559876543", "5678");
 
         System.out.println("Deposit 1000: " + wallet.deposit(1000));
         System.out.println("Withdraw 200 with wrong PIN: " + wallet.withdraw(200, "9999"));
         System.out.println("Withdraw 200 with right PIN: " + wallet.withdraw(200, "1234"));
+
+        System.out.println("Transfer 300 to Ama: " + wallet.transfer(wallet2, 300, "1234"));
+        System.out.println("Transfer 100 to null: " + wallet.transfer(null, 100, "1234"));
+        System.out.println("Transfer 100 to itself: " + wallet.transfer(wallet, 100, "1234"));
     }
 }
