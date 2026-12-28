@@ -19,5 +19,8 @@ public class WalletTest {
         System.out.println("Change PIN to too short PIN: " + wallet.changePin("1234", "123"));
         System.out.println("Change PIN correctly: " + wallet.changePin("1234", "4321"));
         System.out.println("Withdraw 50 with old PIN: " + wallet.withdraw(50, "1234"));
+
+        System.out.println(wallet);
+        System.out.println(wallet2);
     }
 }
