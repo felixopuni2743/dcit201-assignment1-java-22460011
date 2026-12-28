@@ -27,4 +27,13 @@ public class MoMoWallet {
         this.withdrawnToday = 0;
         this.transactionCount = 0;
     }
+
+    public boolean deposit(double amount) {
+        if (amount <= 0) {
+            return false;
+        }
+        balance += amount;
+        transactionCount++;
+        return true;
+    }
 }
