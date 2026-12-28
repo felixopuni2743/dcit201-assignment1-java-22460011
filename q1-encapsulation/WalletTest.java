@@ -14,5 +14,10 @@ public class WalletTest {
         System.out.println("Transfer 300 to Ama: " + wallet.transfer(wallet2, 300, "1234"));
         System.out.println("Transfer 100 to null: " + wallet.transfer(null, 100, "1234"));
         System.out.println("Transfer 100 to itself: " + wallet.transfer(wallet, 100, "1234"));
+
+        System.out.println("Change PIN with wrong old PIN: " + wallet.changePin("9999", "4321"));
+        System.out.println("Change PIN to too short PIN: " + wallet.changePin("1234", "123"));
+        System.out.println("Change PIN correctly: " + wallet.changePin("1234", "4321"));
+        System.out.println("Withdraw 50 with old PIN: " + wallet.withdraw(50, "1234"));
     }
 }
