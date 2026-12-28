@@ -20,6 +20,19 @@ public class WalletTest {
         System.out.println("Change PIN correctly: " + wallet.changePin("1234", "4321"));
         System.out.println("Withdraw 50 with old PIN: " + wallet.withdraw(50, "1234"));
 
+        System.out.println("Invalid deposit -50: " + wallet.deposit(-50));
+        System.out.println("Withdraw 1000, more than balance: " + wallet.withdraw(1000, "4321"));
+
+        System.out.println("Deposit 10000: " + wallet.deposit(10000));
+        System.out.println("Withdraw 4600, over daily limit: " + wallet.withdraw(4600, "4321"));
+
+        try {
+            MoMoWallet badWallet = new MoMoWallet("Bad User", "12345", "1234");
+            System.out.println("Invalid phone number was accepted: " + badWallet);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid phone number caught: " + e.getMessage());
+        }
+
         System.out.println(wallet);
         System.out.println(wallet2);
     }
